@@ -3,7 +3,7 @@
 - `SELECT * FROM table_names`
 - SELECT DISTINCT : select **unique** values in a certain column
 ```sql
-SELECT SELECT DISTINCT country
+SELECT DISTINCT country
 FROM films;
 ```
 - COUNT : return the number of rows in one or more cols
