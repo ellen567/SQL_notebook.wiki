@@ -41,3 +41,28 @@ AND duration > 120;
 - LIKE, NOT LIKE
     - `LIKE 'Data%'` % matches 0/1/many characters
     - `LIKE 'DataC_mp'` _ matches a single character
+
+## 03 Aggregate Functions
+- AVG, SUM, MAX, MIN
+- A note on arithmetic
+     - SQL assumes that if you divide an integer by an integer, you want to get an integer back. So be careful when dividing!
+     - To get more precision, add decimal places to your number
+```sql
+SELECT (4.0/3.0) AS results;
+```
+- AS: to add aliases
+
+## 04 Sorting and grouping
+- ORDER BY
+    - DESC
+- GROUP BY
+- HAVING
+    - Use `HAVING` clause when you need to filter based on the result of an aggregate function.
+    - Aggregate functions can **NOT** be used in `WHERE` clauses.
+```sql
+SELECT release_year
+FROM films
+GROUP BY release_year
+HAVING COUNT(title) > 10;
+```
+- LIMIT : to limit the number of rows returned
