@@ -50,6 +50,7 @@ FROM populations AS p1
 
 ### CASE WHEN AND THEN
 - multiple if-then-else statement
+- Often it's useful to look at a numerical field not as raw data, but instead as being in different categories or groups.
 - `INTO` to create a new table
 ```python3
 SELECT country_code, size,
@@ -62,15 +63,4 @@ SELECT country_code, size,
 INTO pop_plus       
 FROM populations
 WHERE year = 2015;
-
--- 5. Select fields
-SELECT name, continent, geosize_group, popsize_group
--- 1. From countries_plus (alias as c)
-FROM countries_plus as c
-  -- 2. Join to pop_plus (alias as p)
-  INNER JOIN pop_plus as p
-    -- 3. Match on country code
-    ON c.code = p.country_code
--- 4. Order the table    
-ORDER BY geosize_group ;
 ```
