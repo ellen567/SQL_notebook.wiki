@@ -64,3 +64,16 @@ INTO pop_plus
 FROM populations
 WHERE year = 2015;
 ```
+
+## 02 OUTER JOINs and CROSS JOINs
+- LEFT & RIGHT JOIN
+- FULL JOIN
+- CROSS JOIN
+    - All possible combination of the two tables.
+    - A CROSS JOIN clause allows you to produce a Cartesian Product of rows in two or more tables.
+    - Do not use `ON` or `USING`
+```sql
+SELECT select_list
+FROM T1
+CROSS JOIN T2;
+```
