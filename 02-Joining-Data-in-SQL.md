@@ -77,3 +77,74 @@ SELECT select_list
 FROM T1
 CROSS JOIN T2;
 ```
+
+## 03 Set theory clauses
+- UNION
+    - To combine the result sets of two queries using the UNION operator, the queries must conform to the following rules:
+    1. The number and the order of the columns in the select list of both queries must be the same.
+    2. The data types must be compatible.
+    - The UNION operator removes all duplicate rows from the combined data set. To retain the duplicate rows, you use the the UNION ALL instead.
+```sql
+-- Select field
+SELECT country_code
+  -- From cities
+  FROM cities
+	-- Set theory clause
+	UNION
+-- Select field
+SELECT code
+  -- From currencies
+  FROM currencies
+-- Order by country_code
+ORDER BY country_code;
+```
+- UNION ALL
+- INTERSECT
+    -  looking at the records in common for country code and year for the economies and populations tables.
+```sql
+-- Select fields
+SELECT code, year
+  -- From economies
+  FROM economies
+	-- Set theory clause
+	INTERSECT
+-- Select fields
+SELECT country_code, year
+  -- From populations
+  FROM populations
+-- Order by code and year
+ORDER BY code,year;
+```
+- EXCEPT
+     - Determine the names of capital cities that are not listed in the cities table.
+```sql
+-- Select field
+SELECT capital
+  -- From countries
+  FROM countries
+	-- Set theory clause
+	EXCEPT
+-- Select field
+SELECT name
+  -- From cities
+  FROM cities
+-- Order by ascending capital
+ORDER BY capital;
+```
+### Semi-joins & anti-joins
+- Use a right table to determine which records to keep in the left table.
+```sql
+-- Select distinct fields
+SELECT DISTINCT(name)
+  -- From languages
+  FROM languages
+-- Where in statement
+WHERE code IN
+  -- Subquery
+  (SELECT code
+   FROM countries
+   WHERE region = 'Middle East')
+-- Order by name
+ORDER BY name;
+```
+- anti : NOT IN
