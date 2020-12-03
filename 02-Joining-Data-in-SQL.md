@@ -187,7 +187,7 @@ ORDER BY cities_num DESC, country
 LIMIT 9;
 ```
 ### inside `FROM`
-```sq
+```sql
 -- Select fields
 SELECT name, continent, inflation_rate
   -- From countries
