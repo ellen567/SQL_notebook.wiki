@@ -148,3 +148,65 @@ WHERE code IN
 ORDER BY name;
 ```
 - anti : NOT IN
+    - Anti-joins are particularly useful in diagnosing problems with other joins in terms of getting fewer or more records than you expected. 
+## 04 Subqueries
+- in `WHERE` (most common) , `SELECT`, `FROM`
+### inside `WHERE`
+- get the urban area population for only capital cities.
+```sql
+-- 2. Select fields
+SELECT name, country_code, urbanarea_pop
+  -- 3. From cities
+  FROM cities
+-- 4. Where city name in the field of capital cities
+WHERE name IN
+  -- 1. Subquery
+  (SELECT capital
+   FROM countries)
+ORDER BY urbanarea_pop DESC;
+```
+### inside `SELECT`
+> In this exercise, you'll see how some queries can be written using either a join or a subquery.
+> The code given in query.sql selects the top nine countries in terms of number of cities appearing in the cities table. 
+```sql
+SELECT countries.name AS country, COUNT(*) AS cities_num
+  FROM cities
+    INNER JOIN countries
+    ON countries.code = cities.country_code
+GROUP BY country
+ORDER BY cities_num DESC, country
+LIMIT 9;
+```
+```sql
+SELECT countries.name AS country,
+  (SELECT COUNT(*)
+   FROM cities
+   WHERE countries.code = cities.country_code) AS cities_num
+FROM countries
+ORDER BY cities_num DESC, country
+LIMIT 9;
+```
+### inside `FROM`
+```sq
+-- Select fields
+SELECT name, continent, inflation_rate
+  -- From countries
+  FROM countries
+	-- Join to economies
+	INNER JOIN economies
+	-- Match on code
+	USING(code)
+  -- Where year is 2015
+  WHERE year = 2015
+    -- And inflation rate in subquery (alias as subquery)
+    AND inflation_rate IN (
+        SELECT MAX(inflation_rate) AS max_inf
+        FROM (
+             SELECT name, continent, inflation_rate
+             FROM countries
+             INNER JOIN economies
+             USING(code)
+             WHERE year = 2015) AS subquery
+      -- Group by continent
+        GROUP BY continent);
+```
