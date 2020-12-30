@@ -102,4 +102,4 @@ Result: 2005-01-01 00:00:00
 - `isodow`
     - Monday(1) to Sunday(7)
 - `quarter`
-...
+[...](https://www.postgresql.org/docs/9.1/functions-datetime.html)
