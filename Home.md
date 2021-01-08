@@ -11,3 +11,8 @@ Welcome to the SQL_notebook wiki!
 02 [Fetching, ranking, and paging](https://github.com/ellen567/SQL_notebook/wiki/04-02-Fetching,-Ranking-and-Paging)
 03 [Aggregate window functions and frames](https://github.com/ellen567/SQL_notebook/wiki/04-03-Aggregate-window-functions-and-frames)
 04 [Functions Useful with Window Functions](https://github.com/ellen567/SQL_notebook/wiki/04-04-Functions-Useful-with-Window-Functions)
+5. Functions for Manipulating Data in PostgreSQL  
+01 [Overview of Common Data Types](https://github.com/ellen567/SQL_notebook/wiki/05-01-Overview-of-Common-Data-Types)
+02 [Working with DATE/TIME Functions and Operators](https://github.com/ellen567/SQL_notebook/wiki/05-02-Working-with-DATE-TIME-Functions-and-Operators)
+03 [Parsing and Manipulating Text](https://github.com/ellen567/SQL_notebook/wiki/05-03-Parsing-and-Manipulating-Text)
+04 [Full-text Search and PostgresSQL Extensions](https://github.com/ellen567/SQL_notebook/wiki/05-04-Full-text-Search-and-PostgresSQL-Extensions)
